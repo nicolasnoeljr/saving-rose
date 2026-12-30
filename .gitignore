@@ -12,3 +12,9 @@ index-step*.html
 
 # Tools and downloads (for later lessons)
 node_modules/
+# Vercel and Supabase local tool folders
+.vercel
+supabase/.temp/
+
+# Extra Windows auto-generated file
+desktop.ini
