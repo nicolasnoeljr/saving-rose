@@ -1,7 +1,7 @@
 # Saving Rose
 
 A browser shooting game inspired by early-2000s *Space Impact*, set across different parts of a Titanic-style ship.
-
+![Saving Rose gameplay screenshot](screenshot.png)
 ## How to Play
 
 - **Controls:** Move your mouse to steer Jack around the screen.
