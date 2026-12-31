@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Saving Rose</title>
   <style>
     * {
@@ -14,14 +14,16 @@
     body {
       background: #050812;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       overflow: hidden;
       font-family: "Courier New", Courier, monospace;
       color: #f8f9fa;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .desktop-stage {
@@ -34,7 +36,10 @@
 
     .game-wrap {
       position: relative;
-      width: min(900px, 96vw, calc((100vh - 104px) * 1.7307));
+      width: min(900px, 96vw, calc((100dvh - 104px) * 1.7307));
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     canvas {
@@ -46,14 +51,17 @@
       box-shadow: 0 12px 44px rgba(0, 0, 0, 0.85);
       background: #081024;
       cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .info-bar {
-      width: min(900px, 96vw, calc((100vh - 104px) * 1.7307));
+      width: min(900px, 96vw, calc((100dvh - 104px) * 1.7307));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -74,6 +82,14 @@
       font-size: 12px;
       color: #9fb0cc;
       letter-spacing: 0.3px;
+    }
+
+    .rotate-tip {
+      display: none;
+      font-size: 12px;
+      color: #80ffdb;
+      text-align: center;
+      margin-top: 2px;
     }
 
     .mute-btn {
@@ -106,7 +122,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 30px;
+      padding-bottom: 24px;
       background: rgba(6, 10, 24, 0.56);
       border-radius: 6px;
     }
@@ -121,18 +137,107 @@
       display: none;
     }
 
+    /* Aesthetic Title / Start Screen */
+    .title-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at 50% 42%, rgba(18, 34, 72, 0.62), rgba(5, 8, 18, 0.86));
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .title-overlay.hidden {
+      display: none;
+    }
+
+    .title-card {
+      background: rgba(10, 17, 38, 0.88);
+      border: 3px solid #d4a64a;
+      border-radius: 10px;
+      padding: 26px 34px;
+      max-width: 86%;
+      box-shadow: 0 0 36px rgba(212, 166, 74, 0.25), 0 14px 36px rgba(0, 0, 0, 0.8);
+    }
+
+    .title-eyebrow {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: #80ffdb;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .title-heading {
+      font-size: 46px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #fff5cc 0%, #ffd166 52%, #e08e26 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 0 #1b1124) drop-shadow(0 0 16px rgba(255, 209, 102, 0.45));
+    }
+
+    .title-divider {
+      width: 140px;
+      height: 3px;
+      margin: 0 auto 14px;
+      background: linear-gradient(90deg, transparent, #ff5c77, #ffd166, #ff5c77, transparent);
+      border-radius: 2px;
+    }
+
+    .title-tagline {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #dce6f7;
+      margin-bottom: 22px;
+      max-width: 480px;
+    }
+
+    .start-btn {
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      padding: 13px 34px;
+      border: 2px solid #fff3b0;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffd166 0%, #d4962a 100%);
+      color: #0b1021;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 209, 102, 0.4), 0 4px 0 #7a5210;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 0 28px rgba(255, 209, 102, 0.65), 0 6px 0 #7a5210;
+    }
+
+    .start-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 0 14px rgba(255, 209, 102, 0.4), 0 2px 0 #7a5210;
+    }
+
     .card {
       background: rgba(12, 20, 44, 0.96);
       border: 3px solid #d4a64a;
       border-radius: 8px;
-      padding: 20px 28px;
+      padding: 18px 24px;
       text-align: center;
-      max-width: 86%;
+      max-width: 88%;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
     }
 
     .card h1 {
-      font-size: 28px;
+      font-size: 26px;
       letter-spacing: 2px;
       margin-bottom: 8px;
       color: #ffd166;
@@ -144,31 +249,31 @@
     }
 
     .card p {
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.5;
       color: #e2eafc;
       margin-bottom: 8px;
     }
 
     .score-line {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: bold;
       color: #80ffdb;
-      margin: 8px 0 16px;
+      margin: 6px 0 14px;
     }
 
     .btn-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .card button {
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border: 2px solid #ffd166;
       border-radius: 5px;
       background: #d4a64a;
@@ -192,44 +297,104 @@
       background: rgba(212, 166, 74, 0.2);
     }
 
-    /* Friendly phone-sized screen notice */
-    .mobile-notice {
-      display: none;
-      max-width: 420px;
-      background: rgba(12, 20, 44, 0.96);
-      border: 3px solid #d4a64a;
-      border-radius: 10px;
-      padding: 28px 24px;
-      text-align: center;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.8);
-    }
-
-    .mobile-notice h1 {
-      font-size: 22px;
-      color: #ffd166;
-      margin-bottom: 10px;
-      letter-spacing: 1px;
-    }
-
-    .mobile-notice p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #e2eafc;
-      margin-bottom: 12px;
-    }
-
-    .mobile-notice .credits-line {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #9fb0cc;
-    }
-
-    @media (max-width: 680px) {
-      .desktop-stage {
-        display: none;
+    /* Responsive adjustments for phones & compact screens */
+    @media (max-width: 720px), (max-height: 500px) {
+      body {
+        padding: 6px;
       }
 
-      .mobile-notice {
+      .desktop-stage {
+        gap: 6px;
+      }
+
+      .game-wrap,
+      .info-bar {
+        width: min(900px, 98vw, calc((100dvh - 68px) * 1.7307));
+      }
+
+      canvas {
+        border-width: 3px;
+      }
+
+      .title-card {
+        padding: 12px 16px;
+        max-width: 92%;
+      }
+
+      .title-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+        margin-bottom: 5px;
+      }
+
+      .title-heading {
+        font-size: 26px;
+        letter-spacing: 3px;
+        margin-bottom: 6px;
+      }
+
+      .title-divider {
+        width: 90px;
+        margin-bottom: 8px;
+      }
+
+      .title-tagline {
+        font-size: 11px;
+        line-height: 1.4;
+        margin-bottom: 12px;
+      }
+
+      .start-btn {
+        font-size: 13px;
+        padding: 9px 20px;
+        letter-spacing: 1px;
+      }
+
+      .overlay {
+        padding-bottom: 10px;
+      }
+
+      .card {
+        padding: 10px 14px;
+        max-width: 92%;
+      }
+
+      .card h1 {
+        font-size: 17px;
+        margin-bottom: 4px;
+      }
+
+      .card p {
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+
+      .score-line {
+        font-size: 13px;
+        margin: 4px 0 8px;
+      }
+
+      .card button {
+        font-size: 12px;
+        padding: 7px 12px;
+      }
+
+      .controls-line {
+        font-size: 11px;
+      }
+
+      .credits-line {
+        font-size: 10px;
+      }
+
+      .mute-btn {
+        font-size: 11px;
+        padding: 5px 10px;
+      }
+    }
+
+    @media (max-width: 680px) and (orientation: portrait) {
+      .rotate-tip {
         display: block;
       }
     }
@@ -237,8 +402,20 @@
 </head>
 <body>
   <div class="desktop-stage">
-    <div class="game-wrap">
+    <div id="gameWrap" class="game-wrap">
       <canvas id="game" width="900" height="520"></canvas>
+
+      <div id="titleOverlay" class="title-overlay">
+        <div class="title-card">
+          <div class="title-eyebrow">&#9733; 10 Ship Decks &bull; Giant Sea Monsters &bull; 1 Hero &#9733;</div>
+          <h1 class="title-heading">SAVING ROSE</h1>
+          <div class="title-divider"></div>
+          <p class="title-tagline">
+            Steer Jack across 10 haunted decks of the ship, blast through ghosts, pirates, and deep-sea bosses, and rescue Rose on every level.
+          </p>
+          <button id="startBtn" class="start-btn" type="button">&#9654; START VOYAGE</button>
+        </div>
+      </div>
 
       <div id="overlay" class="overlay hidden">
         <div id="overlayCard" class="card">
@@ -252,24 +429,22 @@
 
     <div class="info-bar">
       <div class="info-text">
-        <div class="controls-line">Move mouse to steer Jack &bull; Auto-fire is on</div>
+        <div class="controls-line">Move mouse or drag finger to steer Jack &bull; Auto-fire is on</div>
         <div class="credits-line">Made by Noel Nicolas Jr, with help from AI.</div>
       </div>
       <button id="muteBtn" class="mute-btn" type="button" aria-pressed="false">Sound: ON</button>
     </div>
-  </div>
 
-  <div class="mobile-notice" role="status">
-    <h1>Best on a computer</h1>
-    <p><strong>Saving Rose</strong> uses mouse steering to guide Jack through all 10 decks of the ship.</p>
-    <p>Open this game on a desktop or laptop (or widen your browser window) to play!</p>
-    <div class="credits-line">Made by Noel Nicolas Jr, with help from AI.</div>
+    <div class="rotate-tip">Tip: Rotate your phone sideways for a bigger view</div>
   </div>
 
   <script>
+    const gameWrap = document.getElementById("gameWrap");
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
+    const titleOverlay = document.getElementById("titleOverlay");
+    const startBtn = document.getElementById("startBtn");
     const overlay = document.getElementById("overlay");
     const overlayCard = document.getElementById("overlayCard");
     const overlayTitle = document.getElementById("overlayTitle");
@@ -638,7 +813,11 @@
 
     // --- Game State ---
     let currentLevelIndex = 0;
-    let gameState = "playing"; // "playing" | "levelVictory" | "gameOver"
+    let gameState = "title"; // "title" | "playing" | "levelVictory" | "gameOver"
+    let isMouseInGame = false;
+    let usingTouch = false;
+    let isTouchActive = false;
+    let lastTouchTime = 0;
     let lives = 3;
     let score = 0;
     let levelStartScore = 0;
@@ -692,16 +871,96 @@
       twinkle: i * 0.7
     }));
 
-    window.addEventListener("mousemove", (e) => {
+    function updatePointerFromClient(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       const scaleX = W / rect.width;
       const scaleY = H / rect.height;
-      const rawX = (e.clientX - rect.left) * scaleX;
-      const rawY = (e.clientY - rect.top) * scaleY;
+      const rawX = (clientX - rect.left) * scaleX;
+      const rawY = (clientY - rect.top) * scaleY;
 
       mouse.x = Math.max(BOUNDS.left, Math.min(BOUNDS.right, rawX));
       mouse.y = Math.max(BOUNDS.top, Math.min(BOUNDS.bottom, rawY));
+    }
+
+    // Track touch devices globally
+    window.addEventListener("touchstart", () => {
+      usingTouch = true;
+      lastTouchTime = performance.now();
+    }, { passive: true });
+
+    // Desktop mouse tracking inside game box (auto-pause when mouse leaves)
+    gameWrap.addEventListener("mouseenter", () => {
+      if (performance.now() - lastTouchTime > 600) {
+        usingTouch = false;
+      }
+      isMouseInGame = true;
+    });
+
+    gameWrap.addEventListener("mouseleave", () => {
+      isMouseInGame = false;
+    });
+
+    window.addEventListener("blur", () => {
+      isMouseInGame = false;
+      isTouchActive = false;
+    });
+
+    gameWrap.addEventListener("mousemove", (e) => {
+      if (performance.now() - lastTouchTime > 600) {
+        usingTouch = false;
+      }
+      isMouseInGame = true;
+      updatePointerFromClient(e.clientX, e.clientY);
+    });
+
+    // Phone & Tablet touch steering (Jack follows finger; lifting finger pauses)
+    canvas.addEventListener("touchstart", (e) => {
+      usingTouch = true;
+      lastTouchTime = performance.now();
+      unlockAudio();
+      if (e.touches.length > 0) {
+        isTouchActive = true;
+        isMouseInGame = true;
+        updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+      }
+      if (gameState === "playing") {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    canvas.addEventListener("touchmove", (e) => {
+      usingTouch = true;
+      lastTouchTime = performance.now();
+      if (e.touches.length > 0) {
+        isTouchActive = true;
+        isMouseInGame = true;
+        updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+      }
+      if (gameState === "playing") {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    canvas.addEventListener("touchend", (e) => {
+      lastTouchTime = performance.now();
+      if (e.touches.length === 0) {
+        isTouchActive = false;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener("touchcancel", () => {
+      lastTouchTime = performance.now();
+      isTouchActive = false;
+    }, { passive: true });
+
+    startBtn.addEventListener("click", () => {
+      unlockAudio();
+      if (!usingTouch) {
+        isMouseInGame = true;
+      }
+      titleOverlay.classList.add("hidden");
+      startLevel(0, "fresh");
     });
 
     function outlinedRect(x, y, w, h, fillColor, outlineColor) {
@@ -799,6 +1058,7 @@
 
     function showLevelVictoryScreen() {
       gameState = "levelVictory";
+      isTouchActive = false;
       resetJackPowerups();
       sfxLevelVictory();
 
@@ -834,6 +1094,7 @@
 
     function showGameOverScreen() {
       gameState = "gameOver";
+      isTouchActive = false;
       sfxGameOver();
 
       const lvl = LEVELS[currentLevelIndex];
@@ -1109,6 +1370,15 @@
     function update(dt) {
       elapsed += dt;
       updateAmbient(dt);
+
+      if (gameState === "title") {
+        scrollOffset += 38 * dt;
+        for (const s of stars) {
+          s.x -= s.speed * dt;
+          if (s.x < -4) s.x = W + 4;
+        }
+        return;
+      }
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
@@ -1649,10 +1919,12 @@
         ctx.fillRect(x, H - 16, 22, 3);
       }
 
-      ctx.fillStyle = "#0b0f1c";
-      ctx.fillRect(0, 0, W, 46);
-      ctx.fillStyle = "#d4a64a";
-      ctx.fillRect(0, 46, W, 4);
+      if (gameState !== "title") {
+        ctx.fillStyle = "#0b0f1c";
+        ctx.fillRect(0, 0, W, 46);
+        ctx.fillStyle = "#d4a64a";
+        ctx.fillRect(0, 46, W, 4);
+      }
     }
 
     function drawPowerups() {
@@ -2052,7 +2324,7 @@
         ctx.fillStyle = "#ffd166";
         ctx.font = "bold 12px monospace";
         ctx.textAlign = "center";
-        ctx.fillText("CLICK ANYWHERE FOR SOUND", pillX + pillW / 2, pillY + 16);
+        ctx.fillText("CLICK OR TAP FOR SOUND", pillX + pillW / 2, pillY + 16);
       }
 
       if (levelBannerTimer > 0 && gameState === "playing") {
@@ -2084,6 +2356,34 @@
       }
     }
 
+    function drawPauseOverlay() {
+      ctx.fillStyle = "rgba(5, 8, 18, 0.62)";
+      ctx.fillRect(0, 50, W, H - 50);
+
+      const boxW = 450;
+      const boxH = 104;
+      const boxX = (W - boxW) / 2;
+      const boxY = (H - boxH) / 2 + 10;
+
+      ctx.fillStyle = "rgba(12, 20, 44, 0.96)";
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = "#ffd166";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+      ctx.fillStyle = "#ffd166";
+      ctx.font = "bold 28px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("PAUSED", W / 2, boxY + 46);
+
+      ctx.fillStyle = "#e2eafc";
+      ctx.font = "14px monospace";
+      const hint = usingTouch
+        ? "Touch and drag inside the game box to play"
+        : "Move your mouse back inside the game box to resume";
+      ctx.fillText(hint, W / 2, boxY + 78);
+    }
+
     function drawVictoryReunion() {
       const bob = Math.sin(elapsed * 4) * 4;
       drawJack(W / 2 - 46, 150 + bob, 1.5);
@@ -2097,6 +2397,11 @@
       ctx.restore();
     }
 
+    function isGamePaused() {
+      if (gameState !== "playing") return false;
+      return usingTouch ? !isTouchActive : !isMouseInGame;
+    }
+
     function render() {
       ctx.save();
 
@@ -2106,6 +2411,15 @@
       }
 
       drawBackground();
+
+      if (gameState === "title") {
+        const bob = Math.sin(elapsed * 3) * 4;
+        drawJack(84, H - 106 + bob, 1.45);
+        drawRose(W - 84, H - 106 - bob, 1.45);
+        ctx.restore();
+        return;
+      }
+
       drawPowerups();
       drawBullets();
       for (const e of enemies) drawEnemy(e);
@@ -2124,6 +2438,10 @@
         ctx.fillRect(0, 0, W, H);
       }
 
+      if (isGamePaused()) {
+        drawPauseOverlay();
+      }
+
       ctx.restore();
     }
 
@@ -2134,15 +2452,14 @@
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // Pause gameplay automatically when narrow phone notice is shown
-      if (window.innerWidth > 680) {
+      if (!isGamePaused()) {
         update(dt);
-        render();
       }
+      render();
       requestAnimationFrame(loop);
     }
 
-    startLevel(0, "fresh");
+    initAmbientMotes(LEVELS[0].style);
     requestAnimationFrame(loop);
   </script>
 </body>
