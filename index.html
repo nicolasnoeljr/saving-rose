@@ -122,15 +122,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 24px;
+      padding: 12px 12px 24px;
       background: rgba(6, 10, 24, 0.56);
       border-radius: 6px;
+      touch-action: auto;
     }
 
     .overlay.centered {
       justify-content: center;
-      padding-bottom: 0;
-      background: rgba(6, 10, 24, 0.78);
+      padding: 14px;
+      background: rgba(6, 10, 24, 0.8);
     }
 
     .overlay.hidden {
@@ -232,8 +233,27 @@
       border-radius: 8px;
       padding: 18px 24px;
       text-align: center;
-      max-width: 88%;
+      max-width: 92%;
+      max-height: 94%;
+      overflow-y: auto;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+    }
+
+    .card.gameover-layout {
+      width: min(760px, 94%);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+      text-align: left;
+      padding: 18px 22px;
+    }
+
+    .card-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
 
     .card h1 {
@@ -259,7 +279,7 @@
       font-size: 16px;
       font-weight: bold;
       color: #80ffdb;
-      margin: 6px 0 14px;
+      margin: 6px 0 12px;
     }
 
     .btn-row {
@@ -273,7 +293,7 @@
       font-family: inherit;
       font-size: 14px;
       font-weight: bold;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border: 2px solid #ffd166;
       border-radius: 5px;
       background: #d4a64a;
@@ -283,9 +303,15 @@
       transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .card button:hover {
+    .card button:hover:not(:disabled) {
       background: #ffe08a;
       transform: translateY(-1px);
+    }
+
+    .card button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .card button.secondary {
@@ -293,8 +319,131 @@
       color: #ffd166;
     }
 
-    .card button.secondary:hover {
+    .card button.secondary:hover:not(:disabled) {
       background: rgba(212, 166, 74, 0.2);
+    }
+
+    /* High Score Save Form & Leaderboard */
+    .save-wrap {
+      width: 100%;
+      margin: 4px 0 12px;
+      padding: 10px 12px;
+      background: rgba(6, 11, 26, 0.72);
+      border: 1.5px solid rgba(212, 166, 74, 0.55);
+      border-radius: 6px;
+    }
+
+    .save-wrap.hidden,
+    .leaderboard-panel.hidden {
+      display: none;
+    }
+
+    .save-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .save-input {
+      flex: 1;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 2px solid #6c7a96;
+      border-radius: 5px;
+      background: #081024;
+      color: #ffffff;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: auto;
+    }
+
+    .save-input:focus {
+      border-color: #ffd166;
+    }
+
+    .save-input:disabled {
+      opacity: 0.65;
+    }
+
+    .save-status {
+      min-height: 16px;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #ffd166;
+      text-align: center;
+    }
+
+    .save-status.error {
+      color: #ff8fa3;
+    }
+
+    .save-status.success {
+      color: #80ffdb;
+    }
+
+    .leaderboard-panel {
+      background: rgba(6, 11, 26, 0.78);
+      border: 2px solid rgba(212, 166, 74, 0.65);
+      border-radius: 6px;
+      padding: 10px 12px;
+      width: 100%;
+    }
+
+    .leaderboard-title {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      color: #ffd166;
+      text-align: center;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(212, 166, 74, 0.35);
+    }
+
+    .leaderboard-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: rgba(20, 32, 62, 0.55);
+    }
+
+    .leaderboard-item.top-one {
+      background: rgba(212, 166, 74, 0.22);
+      color: #fff3b0;
+    }
+
+    .lb-rank-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lb-score {
+      color: #80ffdb;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .leaderboard-empty {
+      font-size: 12px;
+      color: #9fb0cc;
+      text-align: center;
+      padding: 10px 4px;
     }
 
     /* Responsive adjustments for phones & compact screens */
@@ -351,12 +500,18 @@
       }
 
       .overlay {
-        padding-bottom: 10px;
+        padding: 8px;
       }
 
       .card {
         padding: 10px 14px;
-        max-width: 92%;
+        max-width: 95%;
+      }
+
+      .card.gameover-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 10px 12px;
       }
 
       .card h1 {
@@ -377,6 +532,24 @@
       .card button {
         font-size: 12px;
         padding: 7px 12px;
+      }
+
+      .save-wrap {
+        padding: 7px 8px;
+        margin: 4px 0 8px;
+      }
+
+      .save-input {
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+
+      .leaderboard-panel {
+        padding: 8px;
+      }
+
+      .leaderboard-list {
+        font-size: 11px;
       }
 
       .controls-line {
@@ -419,10 +592,33 @@
 
       <div id="overlay" class="overlay hidden">
         <div id="overlayCard" class="card">
-          <h1 id="overlayTitle">LEVEL COMPLETE!</h1>
-          <p id="overlayText"></p>
-          <div id="overlayScore" class="score-line"></div>
-          <div id="overlayButtons" class="btn-row"></div>
+          <div class="card-main">
+            <h1 id="overlayTitle">LEVEL COMPLETE!</h1>
+            <p id="overlayText"></p>
+            <div id="overlayScore" class="score-line"></div>
+
+            <div id="saveWrap" class="save-wrap hidden">
+              <div class="save-row">
+                <input
+                  id="playerNameInput"
+                  class="save-input"
+                  type="text"
+                  maxlength="20"
+                  placeholder="Enter your name"
+                  autocomplete="off"
+                />
+                <button id="saveScoreBtn" type="button">Save</button>
+              </div>
+              <div id="saveStatus" class="save-status"></div>
+            </div>
+
+            <div id="overlayButtons" class="btn-row"></div>
+          </div>
+
+          <div id="leaderboardPanel" class="leaderboard-panel hidden">
+            <div class="leaderboard-title">TOP 10 HIGH SCORES</div>
+            <ol id="leaderboardList" class="leaderboard-list"></ol>
+          </div>
         </div>
       </div>
     </div>
@@ -438,7 +634,24 @@
     <div class="rotate-tip">Tip: Rotate your phone sideways for a bigger view</div>
   </div>
 
+  <!-- Supabase JS v2 via jsDelivr CDN (game still works offline if this fails to load) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
+    // --- Supabase Client (created once at top level as `db`) ---
+    const SUPABASE_URL = "https://zwiipvntssftcsqagvdw.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_oTksF-LWUgQ-WnDMG99vjA_H8z9dL5e";
+    var db = null;
+
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    } catch (err) {
+      console.error("Failed to initialize Supabase client:", err);
+      db = null;
+    }
+
     const gameWrap = document.getElementById("gameWrap");
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
@@ -451,6 +664,12 @@
     const overlayText = document.getElementById("overlayText");
     const overlayScore = document.getElementById("overlayScore");
     const overlayButtons = document.getElementById("overlayButtons");
+    const saveWrap = document.getElementById("saveWrap");
+    const playerNameInput = document.getElementById("playerNameInput");
+    const saveScoreBtn = document.getElementById("saveScoreBtn");
+    const saveStatus = document.getElementById("saveStatus");
+    const leaderboardPanel = document.getElementById("leaderboardPanel");
+    const leaderboardList = document.getElementById("leaderboardList");
     const muteBtn = document.getElementById("muteBtn");
 
     const W = canvas.width;
@@ -822,6 +1041,8 @@
     let score = 0;
     let levelStartScore = 0;
     let nextEnemyId = 1;
+    let hasSavedThisDeath = false;
+    let isSavingScore = false;
 
     let scrollOffset = 0;
     let elapsed = 0;
@@ -870,6 +1091,146 @@
       speed: 14 + (i % 3) * 8,
       twinkle: i * 0.7
     }));
+
+    // --- Supabase Leaderboard Helpers ---
+
+    function setSaveStatus(message, kind) {
+      saveStatus.textContent = message;
+      saveStatus.className = "save-status" + (kind ? " " + kind : "");
+    }
+
+    function renderLeaderboardMessage(message) {
+      leaderboardList.replaceChildren();
+      const li = document.createElement("li");
+      li.className = "leaderboard-empty";
+      li.textContent = message;
+      leaderboardList.appendChild(li);
+    }
+
+    function renderLeaderboardRows(rows) {
+      leaderboardList.replaceChildren();
+      if (!rows || rows.length === 0) {
+        renderLeaderboardMessage("No scores yet. Be the first!");
+        return;
+      }
+
+      rows.forEach((row, idx) => {
+        const li = document.createElement("li");
+        li.className = "leaderboard-item" + (idx === 0 ? " top-one" : "");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "lb-rank-name";
+        nameSpan.textContent = `${idx + 1}. ${row.player_name}`;
+
+        const scoreSpan = document.createElement("span");
+        scoreSpan.className = "lb-score";
+        scoreSpan.textContent = `${Number(row.score).toLocaleString()} pts`;
+
+        li.appendChild(nameSpan);
+        li.appendChild(scoreSpan);
+        leaderboardList.appendChild(li);
+      });
+    }
+
+    async function loadLeaderboard() {
+      if (!db) {
+        renderLeaderboardMessage("Leaderboard offline right now.");
+        return;
+      }
+
+      renderLeaderboardMessage("Loading top 10...");
+      try {
+        const { data, error } = await db
+          .from("high_scores")
+          .select("player_name, score")
+          .order("score", { ascending: false })
+          .order("created_at", { ascending: true })
+          .limit(10);
+
+        if (error) {
+          console.error("Failed to load leaderboard:", error);
+          renderLeaderboardMessage("Couldn't load scores right now.");
+          return;
+        }
+
+        renderLeaderboardRows(data);
+      } catch (err) {
+        console.error("Failed to load leaderboard:", err);
+        renderLeaderboardMessage("Couldn't load scores right now.");
+      }
+    }
+
+    async function handleSaveScore() {
+      if (hasSavedThisDeath || isSavingScore) return;
+
+      const trimmedName = playerNameInput.value.trim();
+      const scoreToSave = Math.max(0, Math.min(100000, Math.floor(score)));
+
+      if (trimmedName.length < 1) {
+        setSaveStatus("Please enter your name first.", "error");
+        playerNameInput.focus();
+        return;
+      }
+
+      if (trimmedName.length > 20) {
+        setSaveStatus("Name must be 20 characters or less.", "error");
+        return;
+      }
+
+      if (!db) {
+        console.error("Supabase client is unavailable (offline or script failed to load).");
+        setSaveStatus(`Couldn't save right now. Your score: ${scoreToSave}.`, "error");
+        return;
+      }
+
+      isSavingScore = true;
+      saveScoreBtn.disabled = true;
+      saveScoreBtn.textContent = "Saving...";
+      setSaveStatus("Saving score...", "");
+
+      try {
+        const { error } = await db
+          .from("high_scores")
+          .insert({
+            player_name: trimmedName,
+            score: scoreToSave
+          });
+
+        if (error) {
+          console.error("Failed to save high score:", error);
+          isSavingScore = false;
+          saveScoreBtn.disabled = false;
+          saveScoreBtn.textContent = "Save";
+          setSaveStatus(`Couldn't save right now. Your score: ${scoreToSave}.`, "error");
+          return;
+        }
+
+        hasSavedThisDeath = true;
+        isSavingScore = false;
+        saveScoreBtn.disabled = true;
+        saveScoreBtn.textContent = "Saved!";
+        playerNameInput.disabled = true;
+        setSaveStatus(`Saved! Your score: ${scoreToSave} pts.`, "success");
+        await loadLeaderboard();
+      } catch (err) {
+        console.error("Failed to save high score:", err);
+        isSavingScore = false;
+        saveScoreBtn.disabled = false;
+        saveScoreBtn.textContent = "Save";
+        setSaveStatus(`Couldn't save right now. Your score: ${scoreToSave}.`, "error");
+      }
+    }
+
+    saveScoreBtn.addEventListener("click", () => {
+      handleSaveScore();
+    });
+
+    playerNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleSaveScore();
+      }
+    });
 
     function updatePointerFromClient(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
@@ -1023,6 +1384,8 @@
       }
 
       lives = 3;
+      hasSavedThisDeath = false;
+      isSavingScore = false;
       bullets.length = 0;
       enemyBullets.length = 0;
       enemies.length = 0;
@@ -1066,8 +1429,10 @@
       const isFinal = currentLevelIndex === LEVELS.length - 1;
 
       overlay.classList.remove("hidden", "centered");
-      overlayCard.classList.remove("gameover");
-      overlayButtons.innerHTML = "";
+      overlayCard.classList.remove("gameover", "gameover-layout");
+      saveWrap.classList.add("hidden");
+      leaderboardPanel.classList.add("hidden");
+      overlayButtons.replaceChildren();
 
       if (isFinal) {
         overlayTitle.textContent = "FINAL VICTORY!";
@@ -1095,19 +1460,33 @@
     function showGameOverScreen() {
       gameState = "gameOver";
       isTouchActive = false;
+      hasSavedThisDeath = false;
+      isSavingScore = false;
       sfxGameOver();
 
       const lvl = LEVELS[currentLevelIndex];
 
       overlay.classList.remove("hidden");
       overlay.classList.add("centered");
-      overlayCard.classList.add("gameover");
+      overlayCard.classList.add("gameover", "gameover-layout");
       overlayTitle.textContent = "GAME OVER";
       overlayText.textContent =
         `Jack was defeated on Level ${lvl.num} (${lvl.name}). Rose still needs you!`;
-      overlayScore.textContent = `SCORE: ${score}`;
+      overlayScore.textContent = `SCORE: ${score} pts`;
 
-      overlayButtons.innerHTML = "";
+      // Show & reset the score-saving form
+      saveWrap.classList.remove("hidden");
+      playerNameInput.value = "";
+      playerNameInput.disabled = false;
+      saveScoreBtn.disabled = false;
+      saveScoreBtn.textContent = "Save";
+      setSaveStatus("", "");
+
+      // Show & load the Top 10 leaderboard
+      leaderboardPanel.classList.remove("hidden");
+      loadLeaderboard();
+
+      overlayButtons.replaceChildren();
 
       const retryBtn = document.createElement("button");
       retryBtn.textContent = "Retry Level";
